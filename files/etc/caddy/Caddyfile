@@ -1,16 +1,10 @@
 {
 	admin off
 	auto_https off
-	# Fly edge terminates TLS; this listener only ever speaks plain HTTP/1.1
-	servers {
-		server_name ""
-		read_timeout 60s
-		write_timeout 120s
-		idle_timeout 90s
-	}
 }
 
 :8000 {
+	header -Server
 	@relay path {$SB_ROUTES}
 	handle @relay {
 		reverse_proxy 127.0.0.1:9100 {
