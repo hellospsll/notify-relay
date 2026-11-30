@@ -17,8 +17,7 @@
       ],
       "transport": {
         "type": "ws",
-        "path": "@@ROUTES@@",
-        "hosts": ["notify-relay41.fly.dev"]
+        "path": "@@ROUTES@@"
       }
     }
   ],
