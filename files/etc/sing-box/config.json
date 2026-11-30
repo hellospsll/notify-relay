@@ -12,12 +12,12 @@
       "users": [
         {
           "name": "relay",
-          "uuid": "${SB_UUID}"
+          "uuid": "@@UUID@@"
         }
       ],
       "transport": {
         "type": "ws",
-        "path": "${SB_ROUTES}"
+        "path": "@@ROUTES@@"
       }
     }
   ],
