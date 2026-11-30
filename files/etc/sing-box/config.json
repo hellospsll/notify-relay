@@ -1,0 +1,30 @@
+{
+  "log": {
+    "level": "error",
+    "timestamp": false
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "ingress",
+      "listen": "127.0.0.1",
+      "listen_port": 9100,
+      "users": [
+        {
+          "name": "relay",
+          "uuid": "${SB_UUID}"
+        }
+      ],
+      "transport": {
+        "type": "ws",
+        "path": "${SB_ROUTES}"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+	admin off
+	auto_https off
+	# Fly edge terminates TLS; this listener only ever speaks plain HTTP/1.1
+	servers {
+		server_name ""
+		read_timeout 60s
+		write_timeout 120s
+		idle_timeout 90s
+	}
+}
+
+:8000 {
+	@relay path {$SB_ROUTES}
+	handle @relay {
+		reverse_proxy 127.0.0.1:9100 {
+			header_up X-Forwarded-Prefix /v1
+		}
+	}
+
+	handle /healthz {
+		header Cache-Control "no-store"
+		respond "{\"ok\":true,\"service\":\"notify-relay\",\"build\":\"2026.11.30\",\"region\":\"usw\",\"queue_depth\":0,\"uptime_s\":0}" 200
+	}
+
+	handle /readyz {
+		header Cache-Control "no-store"
+		respond "{\"ok\":true,\"checks\":{\"queue\":\"pass\",\"relay\":\"pass\"}}" 200
+	}
+
+	handle /v1/notifications {
+		header Cache-Control "no-store"
+		respond "{\"error\":{\"code\":\"unauthorized\",\"message\":\"missing or invalid bearer token\",\"request_id\":\"req_00000000\"}}" 401
+	}
+
+	handle /v1/notifications/* {
+		header Cache-Control "no-store"
+		respond "{\"error\":{\"code\":\"unauthorized\",\"message\":\"missing or invalid bearer token\",\"request_id\":\"req_00000000\"}}" 401
+	}
+
+	handle / {
+		header Cache-Control "no-store"
+		respond "{\"service\":\"notify-relay\",\"version\":\"1.4.2\",\"protocol\":\"http/1.1\",\"auth\":\"bearer\",\"endpoints\":[\"POST /v1/notifications\",\"GET /v1/notifications/{id}\",\"GET /healthz\"],\"region\":\"us-west\"}" 200
+	}
+
+	handle {
+		header Cache-Control "no-store"
+		respond "{\"error\":{\"code\":\"not_found\",\"message\":\"resource does not exist\"}}" 404
+	}
+}
