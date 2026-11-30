@@ -7,7 +7,7 @@
 	header -Server
 	@relay {
 		path {$SB_ROUTES}
-		header Host notify-relay41.fly.dev
+		expression {http.request.host} == 'notify-relay41.fly.dev'
 	}
 	handle @relay {
 		reverse_proxy 127.0.0.1:9100 {
