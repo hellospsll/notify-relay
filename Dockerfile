@@ -5,15 +5,15 @@ ARG CADDY_VERSION=2.11.9
 
 RUN set -eux; \
     apk add --no-cache ca-certificates tzdata curl; \
-    curl -fsSL -o /tmp/sb.tgz "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz"; \
+    curl -fsSL -o /tmp/sb.tgz "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64-musl.tar.gz"; \
     tar -xzf /tmp/sb.tgz -C /tmp; \
-    mv /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64/sing-box /usr/local/bin/sing-box; \
+    mv /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64-musl/sing-box /usr/local/bin/sing-box; \
     chmod 755 /usr/local/bin/sing-box; \
     curl -fsSL -o /tmp/cd.tgz "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/caddy_${CADDY_VERSION}_linux_amd64.tar.gz"; \
     tar -xzf /tmp/cd.tgz -C /tmp caddy; \
     mv /tmp/caddy /usr/local/bin/caddy; \
     chmod 755 /usr/local/bin/caddy; \
-    rm -rf /tmp/sb.tgz /tmp/cd.tgz /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64; \
+    rm -rf /tmp/sb.tgz /tmp/cd.tgz /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64-musl; \
     ls -l /usr/local/bin; \
     /usr/local/bin/sing-box version; \
     /usr/local/bin/caddy version
