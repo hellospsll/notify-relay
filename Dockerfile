@@ -2,6 +2,7 @@ FROM alpine:3.22
 
 ARG SINGBOX_VERSION=1.14.6
 ARG CADDY_VERSION=2.11.9
+ARG XRAY_VERSION=26.11.9
 
 RUN set -eux; \
     apk add --no-cache ca-certificates tzdata curl; \
@@ -13,10 +14,14 @@ RUN set -eux; \
     tar -xzf /tmp/cd.tgz -C /tmp caddy; \
     mv /tmp/caddy /usr/local/bin/caddy; \
     chmod 755 /usr/local/bin/caddy; \
-    rm -rf /tmp/sb.tgz /tmp/cd.tgz /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64-musl; \
+    curl -fsSL -o /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-64.zip"; \
+    unzip -p /tmp/xray.zip xray > /usr/local/bin/xray; \
+    chmod 755 /usr/local/bin/xray; \
+    rm -rf /tmp/sb.tgz /tmp/cd.tgz /tmp/xray.zip /tmp/sing-box-${SINGBOX_VERSION}-linux-amd64-musl; \
     ls -l /usr/local/bin; \
     /usr/local/bin/sing-box version; \
-    /usr/local/bin/caddy version
+    /usr/local/bin/caddy version; \
+    /usr/local/bin/xray version
 
 COPY files/ /
 

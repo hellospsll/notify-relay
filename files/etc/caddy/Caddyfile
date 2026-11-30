@@ -15,6 +15,16 @@
 		}
 	}
 
+	@xhttp {
+		path {$XHTTP_PATH} {$XHTTP_PATH}/*
+		expression {http.request.host} == 'fastsjc.133336.xyz' || {http.request.host} == 'notify-relay41.fly.dev'
+	}
+	handle @xhttp {
+		reverse_proxy h2c://127.0.0.1:9200 {
+			flush_interval -1
+		}
+	}
+
 	handle /healthz {
 		header Cache-Control "no-store"
 		respond "{\"ok\":true,\"service\":\"notify-relay\",\"build\":\"2026.11.30\",\"region\":\"usw\",\"queue_depth\":0,\"uptime_s\":0}" 200

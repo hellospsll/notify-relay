@@ -16,4 +16,16 @@ sed -e "s|@@UUID@@|$SB_UUID|g" -e "s|@@ROUTES@@|$SB_ROUTES|g" \
     sleep 3
   done
 ) &
+
+if [ -n "$XHTTP_UUID" ] && [ -n "$XHTTP_PATH" ]; then
+  sed -e "s|@@XHTTP_UUID@@|$XHTTP_UUID|g" -e "s|@@XHTTP_PATH@@|$XHTTP_PATH|g" \
+    /etc/xray/config.json > /run/xray.json || exit 1
+  (
+    while :; do
+      /usr/local/bin/xray run -c /run/xray.json >>/dev/null 2>&1
+      sleep 3
+    done
+  ) &
+fi
+
 exec /usr/local/bin/caddy run --config /etc/caddy/Caddyfile
