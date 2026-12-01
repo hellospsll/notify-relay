@@ -1,7 +1,4 @@
 {
-  "log": {
-    "loglevel": "error"
-  },
   "inbounds": [
     {
       "listen": "127.0.0.1",
@@ -22,12 +19,6 @@
           "mode": "auto"
         }
       }
-    }
-  ],
-  "outbounds": [
-    {
-      "protocol": "freedom",
-      "tag": "direct"
     }
   ]
 }
